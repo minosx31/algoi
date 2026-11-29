@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import type { Algorithm, LangId } from "../core/types";
+import { TOPIC_LABELS, type Algorithm, type LangId } from "../core/types";
 import type { LayoutId } from "../core/inputs";
 import { viewOf, type Frame, type Input, type View } from "../core/views";
 import { usePlayer } from "./usePlayer";
@@ -61,73 +61,78 @@ function Player({ algo, view: { Controls, Canvas, Status, legend }, lang, onLang
 
   return (
     <div className="workspace">
-      <section className="stage">
-        <h1>{algo.name}</h1>
+      <div className="player">
+        <section className="stage">
+          <header className="stage-head">
+            <p className="eyebrow">{TOPIC_LABELS[algo.topic]}</p>
+            <h1>{algo.name}</h1>
+          </header>
 
-        <div className="input-bar">
-          <Controls algo={algo} input={input} setInput={setInput} onLayout={onLayout} />
-        </div>
-
-        <div className="canvas">
-          <Canvas algo={algo} input={input} frame={frame} setInput={setInput} />
-        </div>
-
-        <Legend legend={legend} />
-
-        <div className="controls">
-          <div className="buttons">
-            <button aria-label="First step" onClick={() => dispatch({ type: "seek", index: 0 })}>
-              <Icon d="M6 5v14M18 6l-9 6 9 6z" />
-            </button>
-            <button aria-label="Previous step" onClick={() => dispatch({ type: "step", delta: -1 })}>
-              <Icon d="M15 6l-6 6 6 6" />
-            </button>
-            <button className="primary" aria-label={playing ? "Pause" : "Play"} onClick={() => dispatch({ type: "toggle" })}>
-              {playing ? <Icon d="M8 5v14M16 5v14" /> : <Icon d="M7 5l12 7-12 7z" fill />}
-            </button>
-            <button aria-label="Next step" onClick={() => dispatch({ type: "step", delta: 1 })}>
-              <Icon d="M9 6l6 6-6 6" />
-            </button>
-            <button aria-label="Last step" onClick={() => dispatch({ type: "seek", index: last })}>
-              <Icon d="M18 5v14M6 6l9 6-9 6z" />
-            </button>
+          <div className="input-bar">
+            <Controls algo={algo} input={input} setInput={setInput} onLayout={onLayout} />
           </div>
-          <input
-            className="scrub"
-            type="range"
-            min={0}
-            max={last}
-            value={index}
-            aria-label="Step"
-            onChange={(e) => dispatch({ type: "seek", index: +e.target.value })}
-          />
-          <span className="counter">
-            {index + 1} / {last + 1}
-          </span>
-          <select aria-label="Speed" value={speed} onChange={(e) => setSpeed(+e.target.value)}>
-            {SPEEDS.map((s, i) => (
-              <option key={s.label} value={i}>
-                {s.label}
-              </option>
-            ))}
-          </select>
-        </div>
 
-        <div className="narration">
-          <p className="note" aria-live="polite">{frame.note}</p>
-          <div className="state">
-            {frame.vars &&
-              Object.entries(frame.vars).map(([k, v]) => (
-                <span key={k} className="var">
-                  {k} = <b>{v}</b>
-                </span>
+          <div className="canvas">
+            <Canvas algo={algo} input={input} frame={frame} setInput={setInput} />
+          </div>
+
+          <Legend legend={legend} />
+
+          <div className="controls">
+            <div className="buttons">
+              <button aria-label="First step" onClick={() => dispatch({ type: "seek", index: 0 })}>
+                <Icon d="M6 5v14M18 6l-9 6 9 6z" />
+              </button>
+              <button aria-label="Previous step" onClick={() => dispatch({ type: "step", delta: -1 })}>
+                <Icon d="M15 6l-6 6 6 6" />
+              </button>
+              <button className="primary" aria-label={playing ? "Pause" : "Play"} onClick={() => dispatch({ type: "toggle" })}>
+                {playing ? <Icon d="M8 5v14M16 5v14" /> : <Icon d="M7 5l12 7-12 7z" fill />}
+              </button>
+              <button aria-label="Next step" onClick={() => dispatch({ type: "step", delta: 1 })}>
+                <Icon d="M9 6l6 6-6 6" />
+              </button>
+              <button aria-label="Last step" onClick={() => dispatch({ type: "seek", index: last })}>
+                <Icon d="M18 5v14M6 6l9 6-9 6z" />
+              </button>
+            </div>
+            <input
+              className="scrub"
+              type="range"
+              min={0}
+              max={last}
+              value={index}
+              aria-label="Step"
+              onChange={(e) => dispatch({ type: "seek", index: +e.target.value })}
+            />
+            <span className="counter">
+              {index + 1} / {last + 1}
+            </span>
+            <select aria-label="Speed" value={speed} onChange={(e) => setSpeed(+e.target.value)}>
+              {SPEEDS.map((s, i) => (
+                <option key={s.label} value={i}>
+                  {s.label}
+                </option>
               ))}
-            {Status && <Status frame={frame} />}
+            </select>
           </div>
-        </div>
-      </section>
 
-      <CodePanel code={algo.code} lang={lang} onLang={onLang} activeLabel={frame.line} />
+          <div className="narration">
+            <p className="note" aria-live="polite">{frame.note}</p>
+            <div className="state">
+              {frame.vars &&
+                Object.entries(frame.vars).map(([k, v]) => (
+                  <span key={k} className="var">
+                    {k} = <b>{v}</b>
+                  </span>
+                ))}
+              {Status && <Status frame={frame} />}
+            </div>
+          </div>
+        </section>
+
+        <CodePanel code={algo.code} lang={lang} onLang={onLang} activeLabel={frame.line} />
+      </div>
       <AboutCard about={algo.about} complexity={algo.complexity} />
     </div>
   );
