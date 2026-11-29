@@ -22,6 +22,7 @@ try {
       await page.goto(`${base}#/${id}`);
       await page.waitForSelector("h1");
       for (let k = 0; k < 6; k++) await page.getByRole("button", { name: "Next step" }).click();
+      await page.waitForTimeout(700);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (overflow > 0) console.log(`FAIL ${name} ${id}: page scrolls sideways by ${overflow}px`);
       const clipped = await page.evaluate(() =>

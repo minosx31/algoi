@@ -163,10 +163,12 @@ select {
     color 150ms ease-out,
     transform 100ms ease-out;
 }
-button:hover,
-select:hover {
-  background-color: var(--surface-hover);
-  border-color: var(--border-strong);
+@media (hover: hover) {
+  button:hover,
+  select:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--border-strong);
+  }
 }
 button:active {
   transform: scale(0.97);
@@ -191,9 +193,11 @@ button.primary {
   border-color: var(--action);
   color: var(--action-text);
 }
-button.primary:hover {
-  background: var(--action-hover);
-  border-color: var(--action-hover);
+@media (hover: hover) {
+  button.primary:hover {
+    background: var(--action-hover);
+    border-color: var(--action-hover);
+  }
 }
 
 input[type="range"] {
@@ -308,9 +312,11 @@ input[type="range"]::-moz-range-progress {
     background-color 150ms ease-out,
     color 150ms ease-out;
 }
-.group a:hover {
-  color: var(--text-primary);
-  background: var(--surface-hover);
+@media (hover: hover) {
+  .group a:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+  }
 }
 .group a[aria-current="page"] {
   background: var(--action-tint);
@@ -521,8 +527,10 @@ main {
 .node[data-static] {
   pointer-events: none;
 }
-.node:hover circle {
-  stroke: var(--action);
+@media (hover: hover) {
+  .node:hover circle {
+    stroke: var(--action);
+  }
 }
 .node[data-start] circle {
   stroke: var(--text-primary);
@@ -791,7 +799,7 @@ main {
   height: 3px;
 }
 .grid-view :where(.legend i) {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
 }
 .grid-view [data-mark="pending"] {
   background: transparent;
@@ -965,6 +973,9 @@ main {
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   color: var(--text-secondary);
+}
+.string-view .row-label small {
+  font-size: inherit;
 }
 .string-view .index span {
   width: var(--cell);
@@ -1367,10 +1378,12 @@ main {
   box-shadow: none;
   color: var(--text-secondary);
 }
-.buttons button:hover {
-  color: var(--text-primary);
-  background: var(--surface-hover);
-  border-color: transparent;
+@media (hover: hover) {
+  .buttons button:hover {
+    color: var(--text-primary);
+    background: var(--surface-hover);
+    border-color: transparent;
+  }
 }
 .buttons button.primary {
   width: 48px;
@@ -1378,8 +1391,10 @@ main {
   color: var(--action-text);
   box-shadow: 0 1px 2px hsla(250, 60%, 30%, 0.3);
 }
-.buttons button.primary:hover {
-  background: var(--action-hover);
+@media (hover: hover) {
+  .buttons button.primary:hover {
+    background: var(--action-hover);
+  }
 }
 .scrub {
   flex: 1;
@@ -1469,9 +1484,11 @@ main {
   color: var(--text-secondary);
   white-space: nowrap;
 }
-.tabs button:hover {
-  background: none;
-  color: var(--text-primary);
+@media (hover: hover) {
+  .tabs button:hover {
+    background: none;
+    color: var(--text-primary);
+  }
 }
 .tabs button[aria-selected="true"] {
   background: var(--surface-raised);
